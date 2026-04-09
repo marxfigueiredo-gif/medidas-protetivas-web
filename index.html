@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚖️ Controle de Medidas Protetivas</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0B1D35;
+    --navy-mid:   #112847;
+    --navy-light: #1A3A5C;
+    --blue:       #1E56A0;
+    --blue-light: #2563EB;
+    --accent:     #3B82F6;
+    --gold:       #B7860D;
+    --gold-light: #D4A017;
+    --bg:         #EEF2F7;
+    --surface:    #FFFFFF;
+    --border:     #D1D9E6;
+    --text:       #1A202C;
+    --muted:      #64748B;
+    --ok-bg:      #ECFDF5; --ok-fg: #065F46; --ok-dot: #10B981;
+    --warn-bg:    #FFFBEB; --warn-fg: #92400E; --warn-dot: #F59E0B;
+    --err-bg:     #FEF2F2; --err-fg: #991B1B; --err-dot: #EF4444;
+    --radius:     12px;
+    --shadow:     0 4px 24px rgba(11,29,53,.10);
+    --shadow-lg:  0 8px 40px rgba(11,29,53,.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── LOGIN ─────────────────────────────────────── */
+  #login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1E56A0 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #login-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .login-card {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    animation: slideUp .5s cubic-bezier(.22,1,.36,1);
+  }
+
+  @keyframes slideUp {
+    from { opacity:0; transform: translateY(30px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .login-logo {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .login-logo .emblem {
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(30,86,160,.35);
+  }
+
+  .login-logo h1 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+
+  .login-logo p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 8px;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #F8FAFC;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+
+  .form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    background: #fff;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--navy-light), var(--blue));
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s, transform .15s;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  #login-error {
+    background: var(--err-bg);
+    color: var(--err-fg);
+    border: 1px solid #FCA5A5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-top: 14px;
+    display: none;
+  }
+
+  .login-footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ── APP ────────────────────────────────────────── */
+  #app-screen { display: none; min-height: 100vh; flex-direction: column; }
+  #app-screen.visible { display: flex; }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-logo {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .header-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    flex: 1;
+  }
+
+  .header-title span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #90B8D8;
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 6px 14px;
+  }
+
+  .header-user-email {
+    font-size: 12px;
+    color: #90B8D8;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .btn-logout {
+    background: rgba(239,68,68,.15);
+    border: 1px solid rgba(239,68,68,.3);
+    color: #FCA5A5;
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-logout:hover { background: rgba(239,68,68,.25); }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--navy-mid);
+    padding: 10px 28px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #90B8D8;
+  }
+
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .stat-value { font-weight: 700; color: #fff; }
+
+  /* Main layout */
+  .app-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 0;
+    min-height: 0;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 20px 20px 0;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sidebar-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Form fields */
+  .field { margin-bottom: 14px; }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .field input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: #F8FAFC;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+
+  .field input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.12);
+    background: #fff;
+  }
+
+  /* Action buttons */
+  .action-btns {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    width: 100%;
+  }
+
+  .btn:hover { opacity: .88; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+
+  .btn-green  { background: #16A34A; color: #fff; }
+  .btn-blue   { background: var(--blue); color: #fff; }
+  .btn-red    { background: #DC2626; color: #fff; }
+  .btn-yellow { background: #D97706; color: #fff; }
+  .btn-ghost  {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--bg); color: var(--text); }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 4px 20px;
+  }
+
+  /* Legend */
+  .legend {
+    padding: 16px 20px 20px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Main content */
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Table toolbar */
+  .table-toolbar {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .toolbar-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--navy);
+    flex: 1;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-wrap input {
+    padding: 9px 14px 9px 38px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    width: 240px;
+    outline: none;
+    background: #F8FAFC;
+    transition: border-color .2s, width .3s;
+    color: var(--text);
+  }
+
+  .search-wrap input:focus {
+    border-color: var(--accent);
+    width: 300px;
+    background: #fff;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  /* Table */
+  .table-wrap {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px 24px;
+    background: var(--bg);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 6px;
+    margin-top: 16px;
+  }
+
+  thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--muted);
+    padding: 0 16px 8px;
+  }
+
+  tbody tr {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    cursor: pointer;
+    transition: box-shadow .2s, transform .15s;
+  }
+
+  tbody tr:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+
+  tbody tr.selected {
+    box-shadow: 0 0 0 2px var(--accent), var(--shadow);
+  }
+
+  tbody tr.row-ok   { border-left: 4px solid var(--ok-dot); }
+  tbody tr.row-warn { border-left: 4px solid var(--warn-dot); }
+  tbody tr.row-err  { border-left: 4px solid var(--err-dot); }
+
+  tbody td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  tbody td:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+  tbody td:last-child  { border-radius: 0 var(--radius) var(--radius) 0; }
+
+  .process-num {
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .badge-ok   { background: var(--ok-bg);   color: var(--ok-fg); }
+  .badge-warn { background: var(--warn-bg);  color: var(--warn-fg); }
+  .badge-err  { background: var(--err-bg);   color: var(--err-fg); }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state h3 { font-size: 17px; margin-bottom: 8px; color: var(--text); }
+  .empty-state p  { font-size: 14px; }
+
+  /* Status bar */
+  .app-statusbar {
+    background: var(--navy);
+    padding: 6px 28px;
+    font-size: 12px;
+    color: #90B8D8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--navy);
+    color: #fff;
+    padding: 14px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 9999;
+    max-width: 340px;
+    border-left: 4px solid var(--accent);
+    animation: toastIn .3s cubic-bezier(.22,1,.36,1);
+  }
+
+  @keyframes toastIn {
+    from { opacity:0; transform: translateY(10px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 500;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 20px;
+    padding: 32px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp .3s cubic-bezier(.22,1,.36,1);
+  }
+
+  .modal h2 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 22px;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .modal-list {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+  }
+
+  .modal-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .modal-item.err  { background: var(--err-bg);  color: var(--err-fg);  border: 1px solid #FCA5A5; }
+  .modal-item.warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #FCD34D; }
+  .modal-item.ok   { background: var(--ok-bg);   color: var(--ok-fg);   border: 1px solid #6EE7B7; }
+
+  .modal-item strong { display: block; font-size: 14px; }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* Loading overlay */
+  #loading {
+    position: fixed;
+    inset: 0;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9000;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,.2);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #loading p { color: #90B8D8; font-size: 14px; }
+
+  /* Responsivo */
+  @media (max-width: 900px) {
+    .app-body { grid-template-columns: 1fr; }
+    .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+    .search-wrap input { width: 180px; }
+    .search-wrap input:focus { width: 220px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading">
+  <div style="font-size:42px">⚖️</div>
+  <div class="spinner"></div>
+  <p>Carregando sistema...</p>
+</div>
+
+<!-- LOGIN -->
+<div id="login-screen" style="display:none">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="emblem">⚖️</div>
+      <h1>Controle de Medidas Protetivas</h1>
+      <p>Sistema de Gestão Judicial</p>
+    </div>
+
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" id="login-email" placeholder="seu@email.com" autocomplete="email">
+    </div>
+
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="login-senha" placeholder="••••••••" autocomplete="current-password">
+    </div>
+
+    <button class="btn-primary" id="btn-entrar" onclick="fazerLogin()">
+      Entrar no Sistema
+    </button>
+
+    <div id="login-error"></div>
+
+    <div class="login-footer">
+      Sistema restrito. Acesso somente para servidores autorizados.<br>
+      Contate o administrador para obter acesso.
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app-screen">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-logo">⚖️</div>
+    <div class="header-title">
+      Controle de Medidas Protetivas
+      <span id="vara-nome">Sistema Judicial</span>
+    </div>
+    <div class="header-user">
+      <span class="header-user-email" id="user-email-display"></span>
+      <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <div class="stats-bar" id="stats-bar">
+    <div class="stat-item">
+      <div class="stat-dot" style="background:#60A5FA"></div>
+      Total: <span class="stat-value" id="stat-total">0</span>
+    </div>
+    <div class="stat-item">
+      <div class="stat-dot" style="background:var(--ok-dot)"></div>
+      No prazo: <span class="stat-value" id="stat-ok">0</span>
+    </div>
+    <div class="stat-item">
+      <div class="stat-dot" style="background:var(--warn-dot)"></div>
+      Atenção (≤10d): <span class="stat-value" id="stat-warn">0</span>
+    </div>
+    <div class="stat-item">
+      <div class="stat-dot" style="background:var(--err-dot)"></div>
+      Vencidos: <span class="stat-value" id="stat-err">0</span>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="app-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Cadastrar / Editar</div>
+
+        <div class="field">
+          <label>Número do Processo</label>
+          <input type="text" id="f-numero" placeholder="0000000-00.0000.0.00.0000">
+        </div>
+
+        <div class="field">
+          <label>Data do Arquivamento</label>
+          <input type="text" id="f-data" placeholder="dd/mm/aaaa" maxlength="10">
+        </div>
+
+        <div class="field">
+          <label>Prazo (dias)</label>
+          <input type="number" id="f-prazo" value="120" min="1">
+        </div>
+      </div>
+
+      <div class="action-btns">
+        <button class="btn btn-green" onclick="adicionarProcesso()">
+          ＋ Adicionar Processo
+        </button>
+        <button class="btn btn-blue" onclick="salvarEdicao()">
+          ✎ Salvar Alteração
+        </button>
+        <button class="btn btn-red" onclick="excluirProcesso()">
+          ✕ Excluir Selecionado
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="action-btns" style="padding-top:12px">
+        <button class="btn btn-yellow" onclick="verificarPrazos()">
+          🔎 Verificar Prazos
+        </button>
+        <button class="btn btn-ghost" onclick="limparFormulario()">
+          ↺ Limpar Campos
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="legend">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px">Legenda</div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--err-dot)"></div>
+          <span style="color:var(--err-fg);font-size:13px">Prazo vencido</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--warn-dot)"></div>
+          <span style="color:var(--warn-fg);font-size:13px">Vence em ≤ 10 dias</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:var(--ok-dot)"></div>
+          <span style="color:var(--ok-fg);font-size:13px">No prazo</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <div class="table-toolbar">
+        <div class="toolbar-title">Processos Cadastrados</div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="busca" placeholder="Buscar processo..." oninput="filtrarTabela()">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Número do Processo</th>
+              <th>Arquivamento</th>
+              <th>Fim do Prazo</th>
+              <th>Status</th>
+              <th>Adicionado por</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-body">
+            <tr>
+              <td colspan="5">
+                <div class="empty-state">
+                  <div class="icon">📋</div>
+                  <h3>Nenhum processo cadastrado</h3>
+                  <p>Adicione o primeiro processo usando o formulário ao lado.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Status bar -->
+  <div class="app-statusbar">
+    <span id="status-msg">✓ Sistema pronto</span>
+  </div>
+
+</div>
+
+<!-- Modal verificação -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h2 id="modal-title">Verificação de Prazos</h2>
+    <div class="modal-list" id="modal-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-blue" style="width:auto;padding:10px 24px" onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // ── CONFIG ──────────────────────────────────────────────────────
+  const firebaseConfig = {
+    apiKey: "AIzaSyC3n3_C7nhPA19l4PALypTJ9wdUcZxO5Ls",
+    authDomain: "arquivamento-provisorio.firebaseapp.com",
+    projectId: "arquivamento-provisorio",
+    storageBucket: "arquivamento-provisorio.firebasestorage.app",
+    messagingSenderId: "294999717740",
+    appId: "1:294999717740:web:bf1b6d52bb9337cde56549",
+    measurementId: "G-QWETQNE5HR"
+  };
+
+  const app  = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db   = getFirestore(app);
+
+  // ── ESTADO ──────────────────────────────────────────────────────
+  let processos = [];
+  let processoSelecionadoId = null;
+  let unsubscribe = null;
+
+  // ── AUTH ────────────────────────────────────────────────────────
+  window.fazerLogin = async () => {
+    const email = document.getElementById('login-email').value.trim();
+    const senha = document.getElementById('login-senha').value;
+    const errDiv = document.getElementById('login-error');
+    const btn = document.getElementById('btn-entrar');
+
+    errDiv.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Entrando...';
+
+    try {
+      await signInWithEmailAndPassword(auth, email, senha);
+    } catch (e) {
+      let msg = 'E-mail ou senha incorretos.';
+      if (e.code === 'auth/too-many-requests') msg = 'Muitas tentativas. Aguarde alguns minutos.';
+      if (e.code === 'auth/invalid-email') msg = 'E-mail inválido.';
+      errDiv.textContent = msg;
+      errDiv.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Entrar no Sistema';
+    }
+  };
+
+  window.fazerLogout = async () => {
+    if (unsubscribe) unsubscribe();
+    await signOut(auth);
+  };
+
+  // Enter no login
+  document.getElementById('login-senha').addEventListener('keydown', e => {
+    if (e.key === 'Enter') window.fazerLogin();
+  });
+
+  // ── AUTH STATE ──────────────────────────────────────────────────
+  onAuthStateChanged(auth, user => {
+    document.getElementById('loading').style.display = 'none';
+
+    if (user) {
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('app-screen').classList.add('visible');
+      document.getElementById('user-email-display').textContent = user.email;
+
+      // Extrai nome da vara do email (ex: vara1@tjpb.jus.br → vara1)
+      const nome = user.email.split('@')[0];
+      document.getElementById('vara-nome').textContent = nome.toUpperCase();
+
+      iniciarListener(user);
+    } else {
+      document.getElementById('app-screen').classList.remove('visible');
+      document.getElementById('login-screen').style.display = 'flex';
+      processos = [];
+      renderTabela('');
+    }
+  });
+
+  // ── LISTENER TEMPO REAL ─────────────────────────────────────────
+  function iniciarListener(user) {
+    if (unsubscribe) unsubscribe();
+
+    // Cada usuário tem sua própria coleção isolada
+    const colRef = collection(db, 'varas', user.uid, 'processos');
+    const q = query(colRef, orderBy('criadoEm', 'desc'));
+
+    unsubscribe = onSnapshot(q, snap => {
+      processos = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderTabela(document.getElementById('busca').value);
+      atualizarStats();
+      setStatus(`${processos.length} processo(s) carregado(s) • Atualização em tempo real ●`);
+    }, err => {
+      console.error(err);
+      setStatus('Erro ao carregar dados.');
+    });
+  }
+
+  // ── CRUD ────────────────────────────────────────────────────────
+  window.adicionarProcesso = async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const numero = document.getElementById('f-numero').value.trim();
+    const data   = document.getElementById('f-data').value.trim();
+    const prazo  = parseInt(document.getElementById('f-prazo').value) || 120;
+
+    if (!numero) { toast('Informe o número do processo.', 'err'); return; }
+    if (!validarData(data)) { toast('Data inválida. Use dd/mm/aaaa.', 'err'); return; }
+
+    // Verifica duplicata
+    if (processos.some(p => p.numero.toLowerCase() === numero.toLowerCase())) {
+      toast('Processo já cadastrado!', 'err'); return;
+    }
+
+    const fim = calcFim(data, prazo);
+    const colRef = collection(db, 'varas', user.uid, 'processos');
+
+    try {
+      await addDoc(colRef, {
+        numero,
+        dataArquivamento: data,
+        fimPrazo: fim,
+        prazo,
+        adicionadoPor: user.email,
+        criadoEm: new Date().toISOString()
+      });
+      limparFormulario();
+      toast(`Processo ${numero} adicionado!`, 'ok');
+    } catch(e) {
+      toast('Erro ao salvar: ' + e.message, 'err');
+    }
+  };
+
+  window.salvarEdicao = async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    if (!processoSelecionadoId) { toast('Selecione um processo na tabela para editar.', 'warn'); return; }
+
+    const numero = document.getElementById('f-numero').value.trim();
+    const data   = document.getElementById('f-data').value.trim();
+    const prazo  = parseInt(document.getElementById('f-prazo').value) || 120;
+
+    if (!numero) { toast('Informe o número do processo.', 'err'); return; }
+    if (!validarData(data)) { toast('Data inválida. Use dd/mm/aaaa.', 'err'); return; }
+
+    const fim = calcFim(data, prazo);
+    const docRef = doc(db, 'varas', user.uid, 'processos', processoSelecionadoId);
+
+    try {
+      await updateDoc(docRef, {
+        numero, dataArquivamento: data, fimPrazo: fim, prazo,
+        editadoPor: user.email, editadoEm: new Date().toISOString()
+      });
+      limparFormulario();
+      toast(`Processo ${numero} atualizado!`, 'ok');
+    } catch(e) {
+      toast('Erro ao atualizar: ' + e.message, 'err');
+    }
+  };
+
+  window.excluirProcesso = async () => {
+    const user = auth.currentUser;
+    if (!user) return;
+    if (!processoSelecionadoId) { toast('Selecione um processo para excluir.', 'warn'); return; }
+
+    const proc = processos.find(p => p.id === processoSelecionadoId);
+    if (!confirm(`Excluir o processo ${proc?.numero}?`)) return;
+
+    const docRef = doc(db, 'varas', user.uid, 'processos', processoSelecionadoId);
+    try {
+      await deleteDoc(docRef);
+      limparFormulario();
+      toast('Processo excluído.', 'ok');
+    } catch(e) {
+      toast('Erro ao excluir: ' + e.message, 'err');
+    }
+  };
+
+  // ── RENDER ──────────────────────────────────────────────────────
+  function renderTabela(termo) {
+    const tbody = document.getElementById('tabela-body');
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+
+    const filtrados = processos.filter(p =>
+      !termo || p.numero.toLowerCase().includes(termo.toLowerCase())
+    );
+
+    if (!filtrados.length) {
+      tbody.innerHTML = `<tr><td colspan="5">
+        <div class="empty-state">
+          <div class="icon">${termo ? '🔍' : '📋'}</div>
+          <h3>${termo ? 'Nenhum processo encontrado' : 'Nenhum processo cadastrado'}</h3>
+          <p>${termo ? `Nenhum resultado para "${termo}"` : 'Adicione o primeiro processo usando o formulário ao lado.'}</p>
+        </div>
+      </td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtrados.map(p => {
+      const fim = parseData(p.fimPrazo);
+      const dias = Math.round((fim - hoje) / 86400000);
+      let cls, badge;
+
+      if (dias < 0) {
+        cls = 'row-err';
+        badge = `<span class="badge badge-err"><span class="badge-dot" style="background:var(--err-dot)"></span>Vencido há ${Math.abs(dias)}d</span>`;
+      } else if (dias <= 10) {
+        cls = 'row-warn';
+        badge = `<span class="badge badge-warn"><span class="badge-dot" style="background:var(--warn-dot)"></span>Vence em ${dias}d</span>`;
+      } else {
+        cls = 'row-ok';
+        badge = `<span class="badge badge-ok"><span class="badge-dot" style="background:var(--ok-dot)"></span>${dias} dias</span>`;
+      }
+
+      const sel = processoSelecionadoId === p.id ? 'selected' : '';
+      const por = p.editadoPor || p.adicionadoPor || '—';
+      const email = por.split('@')[0];
+
+      return `<tr class="${cls} ${sel}" onclick="selecionarLinha('${p.id}')">
+        <td><div class="process-num">${p.numero}</div></td>
+        <td>${p.dataArquivamento}</td>
+        <td>${p.fimPrazo}</td>
+        <td>${badge}</td>
+        <td style="font-size:12px;color:var(--muted)">${email}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  window.selecionarLinha = (id) => {
+    processoSelecionadoId = id;
+    const p = processos.find(x => x.id === id);
+    if (!p) return;
+
+    document.getElementById('f-numero').value = p.numero;
+    document.getElementById('f-data').value   = p.dataArquivamento;
+    document.getElementById('f-prazo').value  = p.prazo || 120;
+
+    renderTabela(document.getElementById('busca').value);
+    setStatus(`Processo selecionado: ${p.numero}`);
+  };
+
+  window.filtrarTabela = () => {
+    renderTabela(document.getElementById('busca').value);
+  };
+
+  // ── STATS ───────────────────────────────────────────────────────
+  function atualizarStats() {
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    let ok=0, warn=0, err=0;
+    processos.forEach(p => {
+      const fim = parseData(p.fimPrazo);
+      const dias = Math.round((fim - hoje) / 86400000);
+      if (dias < 0) err++;
+      else if (dias <= 10) warn++;
+      else ok++;
+    });
+    document.getElementById('stat-total').textContent = processos.length;
+    document.getElementById('stat-ok').textContent    = ok;
+    document.getElementById('stat-warn').textContent  = warn;
+    document.getElementById('stat-err').textContent   = err;
+  }
+
+  // ── VERIFICAR ───────────────────────────────────────────────────
+  window.verificarPrazos = () => {
+    const hoje = new Date(); hoje.setHours(0,0,0,0);
+    const list = document.getElementById('modal-list');
+    const title = document.getElementById('modal-title');
+
+    const vencidos = processos.filter(p => parseData(p.fimPrazo) < hoje);
+    const alertas  = processos.filter(p => {
+      const d = Math.round((parseData(p.fimPrazo) - hoje) / 86400000);
+      return d >= 0 && d <= 10;
+    });
+
+    title.textContent = `Verificação de Prazos — ${processos.length} processo(s)`;
+
+    if (!vencidos.length && !alertas.length) {
+      list.innerHTML = `<div class="modal-item ok">✅ Todos os ${processos.length} processos estão dentro do prazo!</div>`;
+    } else {
+      list.innerHTML =
+        vencidos.map(p => {
+          const dias = Math.abs(Math.round((parseData(p.fimPrazo) - hoje) / 86400000));
+          return `<div class="modal-item err"><strong>${p.numero}</strong>Venceu em ${p.fimPrazo} — há ${dias} dia(s)</div>`;
+        }).join('') +
+        alertas.map(p => {
+          const dias = Math.round((parseData(p.fimPrazo) - hoje) / 86400000);
+          return `<div class="modal-item warn"><strong>${p.numero}</strong>Vence em ${p.fimPrazo} — em ${dias} dia(s)</div>`;
+        }).join('');
+    }
+
+    document.getElementById('modal-overlay').classList.add('open');
+  };
+
+  window.fecharModal = () => {
+    document.getElementById('modal-overlay').classList.remove('open');
+  };
+
+  // ── UTILS ───────────────────────────────────────────────────────
+  window.limparFormulario = () => {
+    document.getElementById('f-numero').value = '';
+    document.getElementById('f-data').value   = '';
+    document.getElementById('f-prazo').value  = '120';
+    processoSelecionadoId = null;
+    renderTabela(document.getElementById('busca').value);
+    setStatus('Campos limpos.');
+  };
+
+  function validarData(s) {
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(s)) return false;
+    const [d,m,y] = s.split('/').map(Number);
+    const dt = new Date(y, m-1, d);
+    return dt.getFullYear()===y && dt.getMonth()===m-1 && dt.getDate()===d;
+  }
+
+  function parseData(s) {
+    const [d,m,y] = s.split('/').map(Number);
+    return new Date(y, m-1, d);
+  }
+
+  function calcFim(dataStr, dias) {
+    const dt = parseData(dataStr);
+    dt.setDate(dt.getDate() + dias);
+    return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`;
+  }
+
+  function setStatus(msg) {
+    document.getElementById('status-msg').textContent = msg;
+  }
+
+  function toast(msg, tipo='ok') {
+    const el = document.getElementById('toast');
+    const cores = { ok:'#10B981', err:'#EF4444', warn:'#F59E0B' };
+    el.textContent = msg;
+    el.style.borderLeftColor = cores[tipo] || cores.ok;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 3500);
+  }
+
+  // Máscara de data no campo
+  document.getElementById('f-data').addEventListener('input', function() {
+    let v = this.value.replace(/\D/g,'');
+    if (v.length >= 3) v = v.slice(0,2)+'/'+v.slice(2);
+    if (v.length >= 6) v = v.slice(0,5)+'/'+v.slice(5,9);
+    this.value = v;
+  });
+
+  // Fechar modal clicando fora
+  document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) fecharModal();
+  });
+</script>
+</body>
+</html>
